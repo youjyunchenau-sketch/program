@@ -1,60 +1,113 @@
-# Financial & Economic Research · Pilot 01: Gold through an Australian lens
+# Research 02 · Gold in three currencies, 2000–2026
 
-**Financial & Economic Research Program · You-Jyun Chen · Interim, December 2026**
+**Financial & Economic Research Program · You-Jyun Chen · December 2026**
 
-When gold falls in US dollars, how much of that decline does an Australian investor see? This pilot compares the same gold series in two currencies and checks how much the answer depends on the starting date.
+When gold falls in US dollars, do Australian and Taiwanese investors lose less? When does that protection fail, and what was happening in those periods? Pilot 01 asked this over 14 days; this study uses 323 months.
 
-[Read the research note](research_report.pdf) · [Inspect the Python analysis](market_analysis.py) · [See the roadmap](ROADMAP.md)
+## Short answer
 
-## What the pilot found
+- **For Australian investors, usually yes.** In months when gold fell in USD, gold in AUD fell less 65% of the time. In three of the four big gold slumps since 2000, the AUD offset most of the loss.
+- **The protection cuts both ways and does not reduce overall risk.** AUD gold also gained less in 67% of rising months, and its month-to-month volatility (3.75%) is about the same as USD gold's (3.78%).
+- **It is weak right now.** In the slump that began in February 2026, USD gold fell 23.9% and AUD gold fell 21.2%, because the Australian dollar fell only 3.4%.
+- **For Taiwanese investors, the effect is smaller and less reliable.**
+- **It was strongest when the Fed was raising rates** (86% of falling months cushioned, against 58% otherwise). This is a pattern worth testing, not a proven cause.
 
-The working dataset contains 14 paired observations, one per weekday from 28 October to 16 November 2026. The FX series has been verified against the RBA; the results remain interim because the sample is short.
+## Findings
 
-| Start through 16 Nov | AUD/USD | Gold in USD | Indicative gold in AUD |
+### 1. AUD gold follows USD gold less than one for one
+
+![Gold index in USD, AUD and TWD](charts/1_gold_index.png)
+
+| Measure, monthly returns Jan 2000 – Nov 2026 | Gold in AUD | Gold in TWD |
+|---|---:|---:|
+| Beta to USD gold (1 = moves one for one) | 0.73 (± 0.08) | 0.92 (± 0.04) |
+| USD gold fell (139 months): local currency fell less | 65% | 60% |
+| Average return in those months (USD: −2.46%) | −1.42% | −2.15% |
+| USD gold rose (174 months): local currency rose less | 67% | 56% |
+| Standard deviation of monthly returns (USD: 3.78%) | 3.75% | 3.69% |
+
+The cushion exists because the Australian dollar tends to move with gold: the correlation between monthly changes in USD gold and AUD/USD is +0.38. When gold falls, the AUD usually falls too, so each ounce is worth less in USD but more AUD per USD. The Taiwanese dollar shows a weaker version of the same pattern (correlation of USD gold with TWD per USD: −0.25).
+
+### 2. In the big slumps, the cushion ranged from total to small
+
+![Drawdowns by currency](charts/2_drawdowns.png)
+
+| USD gold slump (monthly averages) | USD | AUD | TWD | AUD/USD | TWD per USD |
+|---|---:|---:|---:|---:|---:|
+| Mar 2008 – Nov 2008 | −21.4% | **+10.0%** | −14.9% | −28.5% | +8.3% |
+| Sep 2011 – Dec 2015 | −39.3% | −14.4% | −33.0% | −29.1% | +10.3% |
+| Aug 2020 – Oct 2022 | −15.5% | −4.4% | −8.1% | −11.6% | +8.8% |
+| Feb 2026 – Nov 2026 (not yet recovered) | −23.9% | −21.2% | −20.5% | −3.4% | +4.5% |
+
+The size of the cushion is set almost entirely by how far the local currency fell at the same time. In 2008 the AUD fell further than gold, so AUD gold rose. In 2026 the AUD barely moved, so there was little cushion. Pilot 01 (28 October to 16 November 2026) sits inside this latest slump.
+
+### 3. The cushion vanished only during gold rallies
+
+![Rolling beta](charts/3_rolling_beta.png)
+
+Over 36-month windows, AUD gold followed USD gold one for one or more only in the four windows ending October 2011 to January 2012. Over 12-month windows it did in 10% of windows, grouped into five spells (by window end month): Feb–Jul 2002, Oct 2009–Jan 2010, Feb–Apr 2011, Aug 2011–Feb 2012 and Aug 2019–Mar 2020.
+
+In all five spells, the 12-month correlation between USD gold and AUD/USD turned negative (gold and the AUD moved in opposite directions from month to month), and USD gold had risen 19–44% over the window. None occurred during a gold slump. One reading is that in periods of market stress gold can rise as a safe haven while the AUD falls as a risk-sensitive currency, which amplifies gains in AUD gold. This explanation has not been tested here.
+
+For TWD gold, 12-month windows reached one for one in 32% of windows, and the latest 36-month beta is 0.97: for a Taiwanese investor, the exchange rate currently offers almost no offset.
+
+### 4. The cushion was strongest when the Fed was raising rates
+
+![Fed regimes](charts/4_fed_regimes.png)
+
+| Fed funds rate over the previous six months | Months | Beta, AUD gold | USD gold fell: AUD fell less |
 |---|---:|---:|---:|
-| 28 Oct | −3.91% | −5.06% | −1.19% |
-| 29 Oct | −4.17% | −3.92% | +0.26% |
+| Cutting (down more than 0.25 pp) | 72 | 0.75 ± 0.20 | 54% of 26 |
+| On hold | 168 | 0.75 ± 0.10 | 60% of 77 |
+| Raising (up more than 0.25 pp) | 83 | 0.65 ± 0.11 | 86% of 36 |
 
-- **Currency conversion narrowed the loss in both windows.** The weaker Australian dollar offset 3.86 percentage points of the USD decline from 28 October.
-- **The sign of the AUD return depends on one day.** On 29 October, gold fell about 1.2% in USD while AUD/USD rose about 0.3%, so AUD gold lost about 1.5% that day. Removing it turns −1.19% into +0.26%. With 14 observations, endpoint choice can dominate the result.
-- **No reliable FX–gold relationship is visible.** The correlation of AUD/USD and USD gold returns over 13 intervals was +0.19, with an approximate 95% confidence interval of −0.40 to +0.67 (p ≈ 0.53). The sample is consistent with no relationship.
+Falling months were cushioned in 31 of 36 cases when the Fed was raising rates, against 60 of 103 otherwise (z = 3.03, p = 0.0025). That test treats each month as independent, which overstates the evidence: the raising months come from only four tightening cycles (1999–2000, 2004–06, 2016–18 and 2022–23). The betas overlap. A plausible mechanism is that Fed tightening strengthens the US dollar, pushing down both gold in USD and the AUD, but this is a hypothesis for the next study. Months with US inflation above 3% show a similar but weaker pattern (76% of 49 falling months cushioned, against 60% of 89).
 
-## Run locally
+## What this does and does not show
 
-Python 3.10+ with the standard library. From the repository root:
+It shows how the three price series moved together historically. It does not show why, does not predict the next month, and is not a recommendation to buy, sell or hedge gold. A cushion that lowers losses also lowers gains, and an Australian investor holding gold carries currency risk as well as gold risk.
+
+## Method
+
+- **Data:** monthly averages, December 1999 to November 2026 (323 monthly returns). Gold in AUD = USD gold / USD per AUD; gold in TWD = USD gold × TWD per USD.
+- **Beta:** least-squares slope of local-currency gold returns on USD gold returns; ± is 1.96 conventional standard errors, which ignore autocorrelation.
+- **Slumps:** peak-to-trough falls of 15% or more in monthly-average USD gold; the trough is the lowest month before USD gold regains its previous peak.
+- **Regimes:** raising or cutting if the effective Fed funds rate changed by more than 0.25 percentage points over the previous six months; US inflation is CPI over twelve months.
+- **US CPI for October 2025 is missing** in the source (FRED shows no value), so October 2025 and October 2026 are left out of the inflation comparison.
+
+## Limitations
+
+- Monthly averages smooth daily moves, so slumps measured here are smaller than intra-month extremes, and returns are not the returns of any investable product.
+- The regime split is one of several reasonable choices; the result was not tested with other thresholds.
+- Before June 2025 the World Bank gold series is the London afternoon fixing; from June 2025 it is a spot average.
+- Transaction costs, storage, taxes and hedging are excluded.
+
+## Data and licences
+
+| Data | Source | Terms |
+|---|---|---|
+| Gold, $/troy oz, monthly | World Bank Commodity Price Data (the Pink Sheet), updated 2 December 2026 | World Bank data are CC BY 4.0 unless the metadata says otherwise. The gold series is compiled from third-party sources (including Bloomberg, Kitco, the IMF and the London Bullion Market), so redistribution of this column is being confirmed |
+| AUD/USD (EXUSAL), TWD per USD (EXTAUS) | Board of Governors of the Federal Reserve System, H.10, via FRED | Being confirmed (FRED shows both a copyright note and "Public Domain: Citation Requested") |
+| Effective Fed funds rate (FEDFUNDS), US CPI (CPIAUCSL) | Federal Reserve; US Bureau of Labor Statistics; via FRED | Public data, citation requested |
+
+The World Bank: Commodity Price Data (the Pink Sheet). Federal Reserve Bank of St. Louis, FRED.
+
+## Reproduce
+
+Python 3.10+, standard library (charts need matplotlib). From this folder:
 
 ~~~bash
-python3 market_analysis.py
-python3 -m unittest -v
+python3 fetch_data.py --out data/monthly_new.csv   # download fresh data (needs internet)
+python3 gold_currencies.py                          # print the findings
+python3 make_charts.py                              # redraw the charts
+python3 -m unittest -v                              # 11 tests
 ~~~
 
-The default run uses five invented observations. Expect −1.54% for AUD/USD, −2.00% for USD gold and −0.47% for indicative AUD gold. Its correlation interval (−0.72 to +1.00) shows how little four intervals can say. No network access, accounts or API keys are required.
+`data/monthly.csv` is the dataset used for the figures above (downloaded 16 December 2026). `fetch_data.py` is the first piece of the planned automatic data pipeline.
 
-To use your own paired observations:
+## Next questions
 
-~~~bash
-python3 market_analysis.py --data prices.csv --out returns.csv
-~~~
-
-Use a new output filename each time. Required input columns:
-
-| Column | Definition |
-|---|---|
-| date | ISO date, YYYY-MM-DD, unique and increasing |
-| aud_usd | USD per AUD, positive and finite |
-| xau_usd | USD per troy ounce, positive and finite |
-
-Provide at least three rows. Additional columns are ignored, and a blank or invalid value stops the run with the line number. Each return spans consecutive available observations, so a Friday-to-Monday interval covers three calendar days; the script reports how many intervals do. The first return is blank. Exported returns are decimals. The script reports sample standard deviations per interval, the Pearson correlation of FX and USD gold returns and an approximate 95% confidence interval for it (Fisher z, needs at least four intervals).
-
-## Evidence and limitations
-
-- **Sources.** FX quotes are the daily AUD/USD rates published by the RBA (table F11.1, series FXRUSD, from the [RBA statistical tables](https://www.rba.gov.au/statistics/tables/)), which are the WM/Reuters 4pm Sydney fix; gold follows [Twelve Data gold history](https://twelvedata.com/markets/300755/commodity/xau-usd/historical-data).
-- **FX verified.** The opening value was first recorded from a secondary news report. On 16 December 2026 all 14 FX observations were checked against the [F11.1 file](https://www.rba.gov.au/statistics/tables/csv/f11.1-data.csv) (publication date 15 December 2026) and match it, from 0.7034 on 28 October to 0.6759 on 16 November. The gold series has not been checked against a second source.
-- **Timing.** RBA rates are taken at 4pm Sydney time; the gold series uses a daily close set many hours later. Part of each day's AUD gold move therefore reflects price changes that the FX rate has not yet seen. No interpolation is applied.
-- **Volatility.** Standard deviations are per observation interval, mixing one-day and three-day intervals. They are not annualised.
-- **Scope.** No trading costs, fund fees or hedging are included. No causal or forecasting claim follows from these comparisons.
-- **Reproducibility.** The public release excludes the vendor observations pending a redistribution review, so the demo reproduces the method only, not the reported figures.
-
-## Next
-
-This pilot is the first analysis module for a planned dashboard of financial and economic data that updates itself daily. The next step is the data layer: a scheduled job that collects, checks and stores the latest observations. The three-layer plan, research priorities and data sources are in [ROADMAP.md](ROADMAP.md). The pipeline, dashboard, event matcher and forecasts are planned, not built.
+1. Does the pattern hold with daily data and with point-to-point (end-of-month) prices?
+2. Is the Fed-tightening pattern explained by the US dollar's strength? Test with a broad US dollar index.
+3. Do periods of market stress (for example, high volatility) explain the five spells without a cushion?
+4. Does the AUD respond to Australian conditions (RBA rates, commodity prices) in ways that change the cushion?
